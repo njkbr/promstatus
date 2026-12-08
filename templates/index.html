@@ -121,6 +121,20 @@
   </div>
 </section>
 
+{% if h.doubts %}
+<section class="wrap sec" id="doubts">
+  <h2>Частые сомнения</h2>
+  <div class="grid grid-2">
+    {% for d in h.doubts %}
+    <div class="card">
+      <h3 class="h4">«{{ d.q }}»</h3>
+      <p class="muted">{{ d.a }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap-narrow sec" id="faq">
   <h2>Частые вопросы</h2>
   {% for f in h.faq %}

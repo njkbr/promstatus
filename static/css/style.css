@@ -83,6 +83,7 @@ p{margin:0 0 14px}
 .grid{display:grid;gap:20px}
 .grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .grid-5{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .card p{margin:0}
 
 /* Тёмная полоса */
@@ -309,9 +310,9 @@ html.in-frame .hdr,html.in-frame .ftr,html.in-frame .skip,html.in-frame .crumbs,
 html.in-frame body{background:var(--white)}
 html.in-frame .sec{padding-top:24px;padding-bottom:24px}
 
-/* Цены: 6 карточек, 3 в ряд */
+/* Цены: 7 карточек, 4 в ряд */
 @media (min-width:901px){
-  #prices .grid-5{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,auto auto 1fr)}
+  #prices .grid-5{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,auto auto 1fr)}
 }
 
 /* Раздел «Статьи» */
