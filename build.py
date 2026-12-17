@@ -165,9 +165,11 @@ def main():
                    "uslugi/akt-tpp": ("Акт экспертизы ТПП и запись в реестре под ключ", 180000),
                    "uslugi/katalog-gisp": ("Формирование каталога продукции в ГИСП", 30000),
                    "uslugi/etap": ("Проверка пакета для ТПП или ответ на замечания", 40000),
-                   "uslugi/soprovozhdenie": ("Сопровождение записей в реестре Минпромторга", 80000)}.get(meta["slug"].strip("/"))
+                   "uslugi/soprovozhdenie": ("Сопровождение записей в реестре Минпромторга", 80000),
+                   "uslugi/syrye": ("Подбор российского сырья под порог баллов", 20000),
+                   "uslugi/analiz-rynka": ("Анализ рынка госзакупок по продукции", 20000, "Анализ рынка государственных закупок")}.get(meta["slug"].strip("/"))
             if svc:
-                ld.append({"@context": "https://schema.org", "@type": "Service", "name": svc[0], "serviceType": "Включение продукции в реестр российской промышленной продукции",
+                ld.append({"@context": "https://schema.org", "@type": "Service", "name": svc[0], "serviceType": svc[2] if len(svc) > 2 else "Включение продукции в реестр российской промышленной продукции",
                            "provider": {"@type": "ProfessionalService", "name": SITE["name"], "url": SITE["base_url"]}, "areaServed": "RU",
                            "url": SITE["base_url"] + path, "description": meta.get("description", ""),
                            "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": svc[1],
